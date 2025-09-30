@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator Bangun Ruang</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background: linear-gradient(135deg, #cfd9df, #e2ebf0);
+    }
+    h2 {
+      text-align: center;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    label {
+      display: block;
+      margin: 8px 0 4px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #28a745;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1e7e34;
+    }
+    .result, .rumus {
+      margin-top: 15px;
+      padding: 10px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+    .rumus {
+      font-style: italic;
+      background: #eef6ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Kalkulator Bangun Ruang</h2>
+    <label for="bangun">Pilih Bangun Ruang:</label>
+    <select id="bangun" onchange="showInput()">
+      <option value="">-- Pilih --</option>
+      <option value="kubus">Kubus</option>
+      <option value="balok">Balok</option>
+      <option value="tabung">Tabung</option>
+      <option value="bola">Bola</option>
+      <option value="kerucut">Kerucut</option>
+    </select>
+
+    <div id="inputFields"></div>
+    <button onclick="hitung()">Hitung</button>
+
+    <div class="rumus" id="rumus"></div>
+    <div class="result" id="hasil"></div>
+  </div>
+
+  <script>
+    function showInput() {
+      const bangun = document.getElementById("bangun").value;
+      const inputDiv = document.getElementById("inputFields");
+      const rumusDiv = document.getElementById("rumus");
+      inputDiv.innerHTML = "";
+      rumusDiv.innerHTML = "";
+
+      if (bangun === "kubus") {
+        inputDiv.innerHTML = '<label>Sisi (s):</label><input type="number" id="sisi">';
+        rumusDiv.innerHTML = "Luas Permukaan = 6 × s²<br>Volume = s³";
+      } else if (bangun === "balok") {
+        inputDiv.innerHTML = `
+          <label>Panjang (p):</label><input type="number" id="panjang">
+          <label>Lebar (l):</label><input type="number" id="lebar">
+          <label>Tinggi (t):</label><input type="number" id="tinggi">`;
+        rumusDiv.innerHTML = "Luas Permukaan = 2 × (p×l + p×t + l×t)<br>Volume = p × l × t";
+      } else if (bangun === "tabung") {
+        inputDiv.innerHTML = `
+          <label>Jari-jari (r):</label><input type="number" id="jari">
+          <label>Tinggi (t):</label><input type="number" id="tinggi">`;
+        rumusDiv.innerHTML = "Luas Permukaan = 2πr(r + t)<br>Volume = πr²t";
+      } else if (bangun === "bola") {
+        inputDiv.innerHTML = '<label>Jari-jari (r):</label><input type="number" id="jari">';
+        rumusDiv.innerHTML = "Luas Permukaan = 4πr²<br>Volume = 4/3 πr³";
+      } else if (bangun === "kerucut") {
+        inputDiv.innerHTML = `
+          <label>Jari-jari (r):</label><input type="number" id="jari">
+          <label>Tinggi (t):</label><input type="number" id="tinggi">`;
+        rumusDiv.innerHTML = "Luas Permukaan = πr(r + s), dengan s = √(r² + t²)<br>Volume = 1/3 πr²t";
+      }
+    }
+
+    function hitung() {
+      const bangun = document.getElementById("bangun").value;
+      let luas = 0, volume = 0;
+
+      if (bangun === "kubus") {
+        const s = parseFloat(document.getElementById("sisi").value);
+        luas = 6 * s * s;
+        volume = Math.pow(s, 3);
+      } else if (bangun === "balok") {
+        const p = parseFloat(document.getElementById("panjang").value);
+        const l = parseFloat(document.getElementById("lebar").value);
+        const t = parseFloat(document.getElementById("tinggi").value);
+        luas = 2 * (p*l + p*t + l*t);
+        volume = p * l * t;
+      } else if (bangun === "tabung") {
+        const r = parseFloat(document.getElementById("jari").value);
+        const t = parseFloat(document.getElementById("tinggi").value);
+        luas = 2 * Math.PI * r * (r + t);
+        volume = Math.PI * r * r * t;
+      } else if (bangun === "bola") {
+        const r = parseFloat(document.getElementById("jari").value);
+        luas = 4 * Math.PI * r * r;
+        volume = (4/3) * Math.PI * Math.pow(r, 3);
+      } else if (bangun === "kerucut") {
+        const r = parseFloat(document.getElementById("jari").value);
+        const t = parseFloat(document.getElementById("tinggi").value);
+        const s = Math.sqrt(r*r + t*t); // garis pelukis
+        luas = Math.PI * r * (r + s);
+        volume = (1/3) * Math.PI * r * r * t;
+      }
+
+      document.getElementById("hasil").innerHTML = `
+        <b>Hasil Perhitungan:</b><br>
+        Luas Permukaan = ${luas.toFixed(2)}<br>
+        Volume = ${volume.toFixed(2)}
+      `;
+    }
+  </script>
+</body>
+</html>
