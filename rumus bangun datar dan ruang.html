@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator Bangun Datar & Ruang</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 { color: #333; }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 15px auto;
+      width: 450px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    input {
+      margin: 5px;
+      padding: 8px;
+      width: 80%;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 15px;
+      margin-top: 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover { background: #45a049; }
+    p { font-weight: bold; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Kalkulator Bangun Datar & Ruang</h1>
+
+  <!-- BANGUN DATAR -->
+  <div class="card">
+    <h2>Persegi</h2>
+    <input type="number" id="sisiPersegi" placeholder="Sisi">
+    <button onclick="hitungPersegi()">Hitung</button>
+    <p id="hasilPersegi"></p>
+  </div>
+
+  <div class="card">
+    <h2>Persegi Panjang</h2>
+    <input type="number" id="panjangPP" placeholder="Panjang">
+    <input type="number" id="lebarPP" placeholder="Lebar">
+    <button onclick="hitungPP()">Hitung</button>
+    <p id="hasilPP"></p>
+  </div>
+
+  <div class="card">
+    <h2>Segitiga</h2>
+    <input type="number" id="alasSegitiga" placeholder="Alas">
+    <input type="number" id="tinggiSegitiga" placeholder="Tinggi">
+    <input type="number" id="a" placeholder="Sisi a">
+    <input type="number" id="b" placeholder="Sisi b">
+    <input type="number" id="c" placeholder="Sisi c">
+    <button onclick="hitungSegitiga()">Hitung</button>
+    <p id="hasilSegitiga"></p>
+  </div>
+
+  <div class="card">
+    <h2>Lingkaran</h2>
+    <input type="number" id="jariLingkaran" placeholder="Jari-jari">
+    <button onclick="hitungLingkaran()">Hitung</button>
+    <p id="hasilLingkaran"></p>
+  </div>
+
+  <div class="card">
+    <h2>Jajar Genjang</h2>
+    <input type="number" id="alasJG" placeholder="Alas">
+    <input type="number" id="tinggiJG" placeholder="Tinggi">
+    <input type="number" id="sisiJG" placeholder="Sisi miring">
+    <button onclick="hitungJG()">Hitung</button>
+    <p id="hasilJG"></p>
+  </div>
+
+  <div class="card">
+    <h2>Trapesium</h2>
+    <input type="number" id="aTrap" placeholder="Sisi atas">
+    <input type="number" id="bTrap" placeholder="Sisi bawah">
+    <input type="number" id="tinggiTrap" placeholder="Tinggi">
+    <input type="number" id="cTrap" placeholder="Sisi miring kiri">
+    <input type="number" id="dTrap" placeholder="Sisi miring kanan">
+    <button onclick="hitungTrapesium()">Hitung</button>
+    <p id="hasilTrap"></p>
+  </div>
+
+  <div class="card">
+    <h2>Belah Ketupat</h2>
+    <input type="number" id="d1" placeholder="Diagonal 1">
+    <input type="number" id="d2" placeholder="Diagonal 2">
+    <input type="number" id="sisiBK" placeholder="Sisi">
+    <button onclick="hitungBK()">Hitung</button>
+    <p id="hasilBK"></p>
+  </div>
+
+  <div class="card">
+    <h2>Layang-Layang</h2>
+    <input type="number" id="dl1" placeholder="Diagonal 1">
+    <input type="number" id="dl2" placeholder="Diagonal 2">
+    <input type="number" id="saLL" placeholder="Sisi a">
+    <input type="number" id="sbLL" placeholder="Sisi b">
+    <button onclick="hitungLL()">Hitung</button>
+    <p id="hasilLL"></p>
+  </div>
+
+  <!-- BANGUN RUANG -->
+  <div class="card">
+    <h2>Kubus</h2>
+    <input type="number" id="sisiKubus" placeholder="Sisi">
+    <button onclick="hitungKubus()">Hitung</button>
+    <p id="hasilKubus"></p>
+  </div>
+
+  <div class="card">
+    <h2>Balok</h2>
+    <input type="number" id="pBalok" placeholder="Panjang">
+    <input type="number" id="lBalok" placeholder="Lebar">
+    <input type="number" id="tBalok" placeholder="Tinggi">
+    <button onclick="hitungBalok()">Hitung</button>
+    <p id="hasilBalok"></p>
+  </div>
+
+  <div class="card">
+    <h2>Tabung</h2>
+    <input type="number" id="rTabung" placeholder="Jari-jari">
+    <input type="number" id="tTabung" placeholder="Tinggi">
+    <button onclick="hitungTabung()">Hitung</button>
+    <p id="hasilTabung"></p>
+  </div>
+
+  <div class="card">
+    <h2>Kerucut</h2>
+    <input type="number" id="rKerucut" placeholder="Jari-jari">
+    <input type="number" id="tKerucut" placeholder="Tinggi">
+    <input type="number" id="sKerucut" placeholder="Garis pelukis">
+    <button onclick="hitungKerucut()">Hitung</button>
+    <p id="hasilKerucut"></p>
+  </div>
+
+  <div class="card">
+    <h2>Prisma Segitiga</h2>
+    <input type="number" id="alasPrisma" placeholder="Alas segitiga">
+    <input type="number" id="tinggiSegitigaPrisma" placeholder="Tinggi segitiga">
+    <input type="number" id="tinggiPrisma" placeholder="Tinggi prisma">
+    <input type="number" id="sa" placeholder="Sisi a">
+    <input type="number" id="sb" placeholder="Sisi b">
+    <input type="number" id="sc" placeholder="Sisi c">
+    <button onclick="hitungPrisma()">Hitung</button>
+    <p id="hasilPrisma"></p>
+  </div>
+
+  <div class="card">
+    <h2>Limas Segiempat</h2>
+    <input type="number" id="sisiLimas" placeholder="Sisi alas">
+    <input type="number" id="tinggiLimas" placeholder="Tinggi limas">
+    <input type="number" id="tinggiSegitigaLimas" placeholder="Tinggi segitiga sisi">
+    <button onclick="hitungLimas()">Hitung</button>
+    <p id="hasilLimas"></p>
+  </div>
+
+  <div class="card">
+    <h2>Limas Segitiga</h2>
+    <input type="number" id="alasLimasSegitiga" placeholder="Alas segitiga">
+    <input type="number" id="tinggiLimasSegitiga" placeholder="Tinggi segitiga alas">
+    <input type="number" id="tinggiLimas3D" placeholder="Tinggi limas">
+    <button onclick="hitungLimasSegitiga()">Hitung</button>
+    <p id="hasilLimasSegitiga"></p>
+  </div>
+
+  <div class="card">
+    <h2>Bola</h2>
+    <input type="number" id="rBola" placeholder="Jari-jari">
+    <button onclick="hitungBola()">Hitung</button>
+    <p id="hasilBola"></p>
+  </div>
+
+<script>
+  // Bangun datar
+  function hitungPersegi() {
+    let s = document.getElementById("sisiPersegi").value;
+    document.getElementById("hasilPersegi").innerHTML =
+      `Luas = ${s*s}, Keliling = ${4*s}`;
+  }
+  function hitungPP() {
+    let p = document.getElementById("panjangPP").value;
+    let l = document.getElementById("lebarPP").value;
+    document.getElementById("hasilPP").innerHTML =
+      `Luas = ${p*l}, Keliling = ${2*(+p + +l)}`;
+  }
+  function hitungSegitiga() {
+    let a = +document.getElementById("a").value;
+    let b = +document.getElementById("b").value;
+    let c = +document.getElementById("c").value;
+    let alas = +document.getElementById("alasSegitiga").value;
+    let tinggi = +document.getElementById("tinggiSegitiga").value;
+    document.getElementById("hasilSegitiga").innerHTML =
+      `Luas = ${0.5*alas*tinggi}, Keliling = ${a+b+c}`;
+  }
+  function hitungLingkaran() {
+    let r = document.getElementById("jariLingkaran").value;
+    document.getElementById("hasilLingkaran").innerHTML =
+      `Luas = ${(Math.PI*r*r).toFixed(2)}, Keliling = ${(2*Math.PI*r).toFixed(2)}`;
+  }
+  function hitungJG() {
+    let alas = +document.getElementById("alasJG").value;
+    let tinggi = +document.getElementById("tinggiJG").value;
+    let sisi = +document.getElementById("sisiJG").value;
+    document.getElementById("hasilJG").innerHTML =
+      `Luas = ${alas*tinggi}, Keliling = ${2*(alas+sisi)}`;
+  }
+  function hitungTrapesium() {
+    let a = +document.getElementById("aTrap").value;
+    let b = +document.getElementById("bTrap").value;
+    let c = +document.getElementById("cTrap").value;
+    let d = +document.getElementById("dTrap").value;
+    let t = +document.getElementById("tinggiTrap").value;
+    document.getElementById("hasilTrap").innerHTML =
+      `Luas = ${0.5*(a+b)*t}, Keliling = ${a+b+c+d}`;
+  }
+  function hitungBK() {
+    let d1 = +document.getElementById("d1").value;
+    let d2 = +document.getElementById("d2").value;
+    let s = +document.getElementById("sisiBK").value;
+    document.getElementById("hasilBK").innerHTML =
+      `Luas = ${0.5*d1*d2}, Keliling = ${4*s}`;
+  }
+  function hitungLL() {
+    let d1 = +document.getElementById("dl1").value;
+    let d2 = +document.getElementById("dl2").value;
+    let sa = +document.getElementById("saLL").value;
+    let sb = +document.getElementById("sbLL").value;
+    document.getElementById("hasilLL").innerHTML =
+      `Luas = ${0.5*d1*d2}, Keliling = ${2*(sa+sb)}`;
+  }
+
+  // Bangun ruang
+  function hitungKubus() {
+    let s = document.getElementById("sisiKubus").value;
+    document.getElementById("hasilKubus").innerHTML =
+      `Volume = ${s**3}, Luas Permukaan = ${6*s*s}`;
+  }
+  function hitungBalok() {
+    let p = +document.getElementById("pBalok").value;
+    let l = +document.getElementById("lBalok").value;
+    let t = +document.getElementById("tBalok").value;
+    document.getElementById("hasilBalok").innerHTML =
+      `Volume = ${p*l*t}, Luas Permukaan = ${2*(p*l+p*t+l*t)}`;
+  }
+  function hitungTabung() {
+    let r = +document.getElementById("rTabung").value;
+    let t = +document.getElementById("tTabung").value;
+    document.getElementById("hasilTabung").innerHTML =
+      `Volume = ${(Math.PI*r*r*t).toFixed(2)}, Luas Permukaan = ${(2*Math.PI*r*(r+t)).toFixed(2)}`;
+  }
+  function hitungKerucut() {
+    let r = +document.getElementById("rKerucut").value;
+    let t = +document.getElementById("tKerucut").value;
+    let s = +document.getElementById("sKerucut").value;
+    document.getElementById("hasilKerucut").innerHTML =
+      `Volume = ${((1/3)*Math.PI*r*r*t).toFixed(2)}, Luas Permukaan = ${(Math.PI*r*(r+s)).toFixed(2)}`;
+  }
+  function hitungPrisma() {
+    let alas = +document.getElementById("alasPrisma").value;
+    let tinggiSegitiga = +document.getElementById("tinggiSegitigaPrisma").value;
+    let tinggiPrisma = +document.getElementById("tinggiPrisma").value;
+    let a = +document.getElementById("sa").value;
+    let b = +document.getElementById("sb").value;
+    let c = +document.getElementById("sc").value;
+    let luasAlas = 0.5*alas*tinggiSegitiga;
+    let kelAlas = a+b+c;
+    document.getElementById("hasilPrisma").innerHTML =
+      `Volume = ${luasAlas*tinggiPrisma}, Luas Permukaan = ${2*luasAlas + kelAlas*tinggiPrisma}`;
+  }
+  function hitungLimas() {
+    let sisi = +document.getElementById("sisiLimas").value;
+    let tinggi = +document.getElementById("tinggiLimas").value;
+    let tinggiSegitiga = +document.getElementById("tinggiSegitigaLimas").value;
+    let luasAlas = sisi*sisi;
+    let luasSegitiga = 0.5*sisi*tinggiSegitiga;
+    document.getElementById("hasilLimas").innerHTML =
+      `Volume = ${((1/3)*luasAlas*tinggi).toFixed(2)}, Luas Permukaan = ${luasAlas + 4*luasSegitiga}`;
+  }
+  function hitungLimasSegitiga() {
+    let alas = +document.getElementById("alasLimasSegitiga").value;
+    let tinggiAlas = +document.getElementById("tinggiLimasSegitiga").value;
+    let tinggiLimas = +document.getElementById("tinggiLimas3D").value;
+    let luasAlas = 0.5*alas*tinggiAlas;
+    document.getElementById("hasilLimasSegitiga").innerHTML =
+      `Volume = ${((1/3)*luasAlas*tinggiLimas).toFixed(2)} (Luas permukaan butuh sisi miring)`;
+  }
+  function hitungBola() {
+    let r = +document.getElementById("rBola").value;
+    document.getElementById("hasilBola").innerHTML =
+      `Volume = ${((4/3)*Math.PI*r**3).toFixed(2)}, Luas Permukaan = ${(4*Math.PI*r*r).toFixed(2)}`;
+  }
+</script>
+</body>
+</html>
